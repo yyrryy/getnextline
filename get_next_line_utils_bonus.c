@@ -1,5 +1,16 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   get_next_line_utils_bonus.c                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: aaliali <aaliali@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/11/16 22:02:36 by aaliali           #+#    #+#             */
+/*   Updated: 2025/11/16 22:11:58 by aaliali          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
-#include "get_next_line.h"
+#include "get_next_line_bonus.h"
 
 size_t	ft_strlen(const char *s)
 {
@@ -92,34 +103,3 @@ char	*ft_strchr(const char *s, int c)
 		return ((char *)&s[i]);
 	return (NULL);
 }
-
-void	*ft_memset(void *s, int c, size_t n)
-{
-	unsigned char	*ptr;
-	size_t			i;
-
-	i = 0;
-	ptr = (unsigned char *)s;
-	while (i < n)
-	{
-		ptr[i] = (unsigned char)c;
-		i++;
-	}
-	return (s);
-}
-
-void	*ft_calloc(size_t elements, size_t size)
-{
-	void	*ptr;
-	size_t	len;
-
-	if (elements == 0 || size == 0)
-		return (malloc(0));
-	len = elements * size;
-	ptr = malloc(len);
-	if (!ptr)
-		return (NULL);
-	ft_memset(ptr, 0, len);
-	return (ptr);
-}
-

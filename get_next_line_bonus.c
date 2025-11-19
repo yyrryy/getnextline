@@ -6,12 +6,11 @@
 /*   By: aaliali <aaliali@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 17:01:28 by aaliali           #+#    #+#             */
-/*   Updated: 2025/11/15 13:14:03 by aaliali          ###   ########.fr       */
+/*   Updated: 2025/11/16 22:19:47 by aaliali          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-
-#include "get_next_line.h"
+#include "get_next_line_bonus.h"
 
 char	*buildingbuffer(char *oldbuffer, char *newbuffer)
 {
@@ -80,12 +79,8 @@ char	*read_file(int fd, char *oldbuffer)
 	char	*newbuffer;
 	int		byte_read;
 
-	if (!oldbuffer)
-	{
-		oldbuffer = malloc(1);
-		if (!oldbuffer)
-			return (NULL);
-	}
+	if (oldbuffer && ft_strchr(oldbuffer, '\n'))
+		return (oldbuffer);
 	newbuffer = malloc((size_t)BUFFER_SIZE + 1);
 	if (!newbuffer)
 		return (NULL);
@@ -94,7 +89,7 @@ char	*read_file(int fd, char *oldbuffer)
 	{
 		byte_read = read(fd, newbuffer, BUFFER_SIZE);
 		if (byte_read == -1)
-			return (free(newbuffer),NULL);
+			return (free(newbuffer), NULL);
 		newbuffer[byte_read] = '\0';
 		oldbuffer = buildingbuffer(oldbuffer, newbuffer);
 		if (ft_strchr(newbuffer, '\n'))
@@ -105,18 +100,21 @@ char	*read_file(int fd, char *oldbuffer)
 
 char	*get_next_line(int fd)
 {
-	static char	*buffer[1048];
+	static char	*staticholder[1024];
 	char		*line;
-	if (fd < 0 || BUFFER_SIZE <= 0 || read(fd, 0, 0) < 0)
+
+	if (fd < 0 || fd >= 1024 || BUFFER_SIZE <= 0)
 		return (NULL);
-	buffer[] = read_file(fd, buffer);
-	if (!buffer)
+	staticholder[fd] = read_file(fd, staticholder[fd]);
+	if (!staticholder[fd])
 		return (NULL);
-	line = getcurrentline(buffer);
+	line = getcurrentline(staticholder[fd]);
 	if (!line)
-		return (free(buffer), NULL);
-	buffer = deletereadline(buffer);
-	if (!buffer)
+	{
+		free(staticholder[fd]);
+		staticholder[fd] = NULL;
 		return (NULL);
+	}
+	staticholder[fd] = deletereadline(staticholder[fd]);
 	return (line);
 }
